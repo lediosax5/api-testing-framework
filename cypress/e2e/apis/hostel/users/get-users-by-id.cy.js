@@ -9,8 +9,7 @@ describe('GET /api/v1/users/{id}', () => {
           cy.step('Validate user response');
           expect(response.status).to.eq(statusCode);
           cy.validateSchema(schema, response.body);
-          const user = response.body;
-          expect(user).to.deep.include(expectedBody);
+          expect(response.body).to.deep.include(expectedBody);
         });
       });
     });

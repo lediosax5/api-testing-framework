@@ -3,7 +3,7 @@ const { validationErrorSchema, notFoundErrorSchema, conflictErrorSchema } = requ
 
 const runId = Date.now();
 
-const testData = {
+module.exports = {
   positive: [
     {
       description: 'Partially updates an existing user',
@@ -178,5 +178,3 @@ const testData = {
     },
   ],
 };
-
-module.exports = testData;

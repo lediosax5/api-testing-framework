@@ -1,7 +1,7 @@
 const getUsersSchema = require('../../../../schemas/hostel/users/get-users.schema');
 const { validationErrorSchema } = require('../../../../schemas/hostel/common/errors.schema');
 
-const testData = {
+module.exports = {
   positive: [
     {
       description: 'Returns users with default pagination',
@@ -302,5 +302,3 @@ const testData = {
     },
   ],
 };
-
-module.exports = testData;

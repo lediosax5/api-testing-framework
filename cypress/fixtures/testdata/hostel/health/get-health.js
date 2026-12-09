@@ -1,11 +1,9 @@
 const getHealthSchema = require('../../../../schemas/hostel/health/get-health.schema');
 
-const testData = [
+module.exports = [
   {
     description: 'Returns the service health status',
     statusCode: 200,
     schema: getHealthSchema,
   },
 ];
-
-module.exports = testData;

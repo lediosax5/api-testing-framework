@@ -28,9 +28,9 @@ module.exports = defineConfig({
 
   reporterOptions: {
     reportDir: 'cypress/reports',
-    reportTitle: `API Test Execution - ${timestamp}`,
-    reportPageTitle: 'API Testing Framework',
-    reportFilename: `api-test-report_${timestamp}`,
+    reportTitle: `QA Test Execution - ${timestamp}`,
+    reportPageTitle: 'QA Testing Framework',
+    reportFilename: `qa-test-report_${timestamp}`,
     overwrite: false,
     charts: true,
     embeddedScreenshots: true,
@@ -42,7 +42,7 @@ module.exports = defineConfig({
 
   e2e: {
     baseUrl,
-    specPattern: 'cypress/e2e/apis/**/*.cy.js',
+    specPattern: 'cypress/e2e/**/*.cy.js',
     supportFile: 'cypress/support/e2e.js',
 
     setupNodeEvents(on, config) {

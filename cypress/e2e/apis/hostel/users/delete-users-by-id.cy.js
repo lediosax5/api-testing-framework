@@ -3,9 +3,7 @@ const { notFoundErrorSchema } = require('../../../../schemas/hostel/common/error
 
 describe('DELETE /api/v1/users/{id}', () => {
   describe('Positive cases', () => {
-    Cypress._.each(testData.positive, (testCase) => {
-      const { description, setupBody, statusCode } = testCase;
-
+    Cypress._.each(testData.positive, ({ description, setupBody, statusCode, secondDeleteStatusCode, expectedBody }) => {
       it(description, () => {
         cy.step('Create user for deletion');
         cy.postUser(setupBody).then((postResponse) => {
@@ -17,14 +15,14 @@ describe('DELETE /api/v1/users/{id}', () => {
             expect(deleteResponse.status).to.eq(statusCode);
           });
 
-          if ('secondDeleteStatusCode' in testCase) {
+          if (secondDeleteStatusCode !== undefined) {
             cy.step('Delete the same user again');
             cy.deleteUserById(userId).then((secondDeleteResponse) => {
-              expect(secondDeleteResponse.status).to.eq(testCase.secondDeleteStatusCode);
+              expect(secondDeleteResponse.status).to.eq(secondDeleteStatusCode);
               cy.validateSchema(notFoundErrorSchema, secondDeleteResponse.body);
 
               expect(secondDeleteResponse.body).to.deep.include({
-                ...testCase.expectedBody,
+                ...expectedBody,
                 instance: `/api/v1/users/${userId}`,
               });
             });

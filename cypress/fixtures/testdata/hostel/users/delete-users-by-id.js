@@ -2,7 +2,7 @@ const { validationErrorSchema, notFoundErrorSchema } = require('../../../../sche
 
 const runId = Date.now();
 
-const testData = {
+module.exports = {
   positive: [
     {
       description: 'Deletes an existing user',
@@ -62,5 +62,3 @@ const testData = {
     },
   ],
 };
-
-module.exports = testData;

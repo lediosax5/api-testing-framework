@@ -3,7 +3,7 @@ const { validationErrorSchema, conflictErrorSchema } = require('../../../../sche
 
 const runId = Date.now();
 
-const testData = {
+module.exports = {
   positive: [
     {
       description: 'Creates a valid user',
@@ -207,5 +207,3 @@ const testData = {
     },
   ],
 };
-
-module.exports = testData;

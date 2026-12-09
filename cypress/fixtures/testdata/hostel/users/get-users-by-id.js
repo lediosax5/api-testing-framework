@@ -1,7 +1,7 @@
 const userSchema = require('../../../../schemas/hostel/users/user.schema');
 const { validationErrorSchema, notFoundErrorSchema } = require('../../../../schemas/hostel/common/errors.schema');
 
-const testData = {
+module.exports = {
   positive: [
     {
       description: 'Returns an active user by id #1',
@@ -64,5 +64,3 @@ const testData = {
     },
   ],
 };
-
-module.exports = testData;
